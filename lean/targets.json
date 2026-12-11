@@ -24,6 +24,30 @@
           "value": "此问要判定在 ZFC 中，一个空间的可数次幂可数紧是否足以推出同一空间的所有基数次幂可数紧。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty-index power is a singleton. A nonempty at-most-countable-index power of a nonempty space is a continuous surjective projection of its countable power after choosing an injection of index sets. The corresponding power of an empty base is empty.",
+        "correspondence": {
+          "conclusion": "The positive proposition is the existence of a single topological space and an uncountable index for which its countable power is countably compact and its indexed higher power fails countable compactness.",
+          "correspondence": "The Lean function types encode the product powers. The local topology instance fixes the factor topology in each product, and the paired compactness predicates retain the positive and negative directions of the question.",
+          "definitions": "The powers carry product topologies induced by the same chosen base topology. Countable compactness means that each countable open cover admits a finite subcover.",
+          "hypotheses": "The target ranges over an underlying type and a chosen topology in the ordinary classical setting. The index of the higher power is uncountable. Separation, group structure and supplementary set-theory assumptions are absent.",
+          "reviewer": "site-review-6X89P0XJkNGDGfwxZ8EM8dr5GFEqQSAiWVM15WzF4NY",
+          "scope": "The target represents Remark Four on general spaces using Lean Type for both carrier and index. The neighboring conditional example and the paper’s numbered questions have separate scopes.",
+          "source_statement": "The closing parenthetical of Remark Four on page eight of the first arXiv version asks whether a space with countably compact countable power and a higher power that fails countable compactness exists in ZFC."
+        },
+        "dependencies": "The target uses the Mathlib product topology and countably compact space predicate. The paper’s countable open cover characterization underlies the comparison, and neither the Tomita assumptions nor an ultrafilter condition enters the Lean proposition.",
+        "domains": "A carrier type, a topology on that carrier, and an index type are existentially quantified. The first power has natural-number coordinates, and the witness index for the second power is uncountable.",
+        "evidence": {
+          "audit_sha256": "3f81abaa6869964d5ac306c99a9dbbe488267ddd686ffa94d4e1c693c8bbaaaf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eb0df03ed64c23f29e2993ea101c2c25c3b13b98da67a4638bfb7c536b8349a2"
+        },
+        "nonvacuity": "An empty or singleton carrier cannot furnish a higher-power failure. The proposition requires both compactness of the countable power and a genuine failure on the same space at an uncountable index.",
+        "preparer": "site-publication-4f4826a9da60b1f930e44dad98cc28e9eeb61855",
+        "reviewer": "site-review-6X89P0XJkNGDGfwxZ8EM8dr5GFEqQSAiWVM15WzF4NY",
+        "source_sha256": "60edc3c25ac86d2cf0ebbe7cde1ea282c0853e92d99b32160b8823cb2c278ffe",
+        "target_digest": "1b8b4025ebc9029d70531d7522d5cb7034b291402c82a2f4d6b0d015d5e7923e"
+      },
       "source": {
         "authors": [
           "David V. Feldman",
@@ -35,7 +59,7 @@
         "revision": "4f4826a9da60b1f930e44dad98cc28e9eeb61855",
         "sha256": "60edc3c25ac86d2cf0ebbe7cde1ea282c0853e92d99b32160b8823cb2c278ffe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1b8b4025ebc9029d70531d7522d5cb7034b291402c82a2f4d6b0d015d5e7923e"
     }
   }
