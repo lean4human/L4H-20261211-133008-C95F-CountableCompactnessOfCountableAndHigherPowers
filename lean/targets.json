@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-133008-C95F-CountableCompactnessOfCountableAndHigherPowers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In ZFC, does there exist a topological space $X$ and an uncountable index set $I$ such that $X^{\\mathbb{N}}$ is countably compact and $X^I$ fails to be countably compact?",
+          "title": "Countable compactness of countable and higher powers",
+          "value": "The question asks whether countable compactness of the countable power forces countable compactness of every cardinal power of the same space in ZFC."
+        },
+        "zh": {
+          "statement": "在 ZFC 中，是否存在一个拓扑空间 $X$ 和一个不可数指标集 $I$，使得 $X^{\\mathbb{N}}$ 可数紧，而 $X^I$ 不可数紧？",
+          "title": "可数次幂与更高基数次幂的可数紧性",
+          "value": "此问要判定在 ZFC 中，一个空间的可数次幂可数紧是否足以推出同一空间的所有基数次幂可数紧。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David V. Feldman",
+          "Alexander Wilce"
+        ],
+        "locator": "Section Three, Remark Four, closing parenthetical on page eight",
+        "path": "README.md",
+        "prior_credit": "Feldman and Wilce state the ZFC question in the closing parenthetical of their fourth remark. They credit Tomita with topological group examples under additional set-theoretic hypotheses and cite Ginsburg and Saks for the implication from compactness with respect to a fixed free ultrafilter to countable compactness of every cardinal power.",
+        "revision": "4f4826a9da60b1f930e44dad98cc28e9eeb61855",
+        "sha256": "60edc3c25ac86d2cf0ebbe7cde1ea282c0853e92d99b32160b8823cb2c278ffe"
+      },
+      "state": "preparing",
+      "target_digest": "1b8b4025ebc9029d70531d7522d5cb7034b291402c82a2f4d6b0d015d5e7923e"
+    }
+  }
 }
