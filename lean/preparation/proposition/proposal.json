@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In ZFC, does there exist a topological space $X$ and an uncountable index set $I$ such that $X^{\\mathbb{N}}$ is countably compact and $X^I$ fails to be countably compact?",
+      "id": "existence-and-setting",
+      "lean_fragment": "∃ (X : Type) (t : TopologicalSpace X) (I : Type),\n    letI : TopologicalSpace X := t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an index set $J$, the power $X^J$ is the product of copies of $X$ indexed by $J$, with the product topology.",
+      "id": "product-topology",
+      "lean_fragment": "∃ (X : Type) (t : TopologicalSpace X) (I : Type),\n    letI : TopologicalSpace X := t\n    ¬ Countable I ∧\n      CountablyCompactSpace (ℕ → X) ∧\n      ¬ CountablyCompactSpace (I → X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an uncountable index set $I$ such that $X^{\\mathbb{N}}$ is countably compact and $X^I$ fails to be countably compact?",
+      "id": "uncountable-index",
+      "lean_fragment": "¬ Countable I ∧\n      CountablyCompactSpace (ℕ → X) ∧\n      ¬ CountablyCompactSpace (I → X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$X^{\\mathbb{N}}$ is countably compact and $X^I$ fails to be countably compact?",
+      "id": "countable-power-compactness",
+      "lean_fragment": "CountablyCompactSpace (ℕ → X) ∧\n      ¬ CountablyCompactSpace (I → X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$X^{\\mathbb{N}}$ is countably compact and $X^I$ fails to be countably compact?",
+      "id": "higher-power-failure",
+      "lean_fragment": "CountablyCompactSpace (ℕ → X) ∧\n      ¬ CountablyCompactSpace (I → X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A space is countably compact if every countable open cover has a finite subcover.",
+      "id": "countable-open-cover-definition",
+      "lean_fragment": "CountablyCompactSpace (ℕ → X) ∧\n      ¬ CountablyCompactSpace (I → X)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f4826a9da60b1f930e44dad98cc28e9eeb61855",
+  "reading": {
+    "en": {
+      "contribution": "The target uses one topology on the base space and asks for both countable compactness of its countable power and failure of countable compactness of a power indexed by an uncountable set.",
+      "credit": "David V. Feldman and Alexander Wilce state the question in the closing parenthetical of their fourth remark. They cite A. H. Tomita for conditional group examples and J. Ginsburg and V. Saks for the result that compactness with respect to a fixed free ultrafilter implies countable compactness of every cardinal power.",
+      "motivation": "The question asks whether countable compactness of the countable power forces countable compactness of every cardinal power of the same space in ZFC.",
+      "statement": "In ZFC, does there exist a topological space $X$ and an uncountable index set $I$ such that $X^{\\mathbb{N}}$ is countably compact and $X^I$ fails to be countably compact?",
+      "title": "Countable compactness of countable and higher powers"
+    },
+    "zh": {
+      "contribution": "形式化为底空间选定同一拓扑，要求其可数次幂可数紧，同时要求其某个由不可数集合索引的幂失去可数紧性。",
+      "credit": "David V. Feldman 和 Alexander Wilce 在注四末尾的括注中提出此问。他们引用 A. H. Tomita 在额外集合论假设下得到的拓扑群例，并引用 J. Ginsburg 和 V. Saks 的结论，即相对于某个固定自由超滤子的紧性蕴含空间的所有基数次幂均可数紧。",
+      "motivation": "此问要判定在 ZFC 中，一个空间的可数次幂可数紧，是否足以推出同一空间的所有基数次幂都可数紧。",
+      "statement": "在 ZFC 中，是否存在一个拓扑空间 $X$ 和一个不可数指标集 $I$，使得 $X^{\\mathbb{N}}$ 可数紧，而 $X^I$ 不可数紧？",
+      "title": "可数次幂与更高基数次幂的可数紧性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-133008-C95F-CountableCompactnessOfCountableAndHigherPowers",
+  "review_scope": {
+    "boundary_cases": "The empty-index power is a singleton. A nonempty at-most-countable-index power of a nonempty space is a continuous surjective projection of its countable power after choosing an injection of index sets. The corresponding power of an empty base is empty.",
+    "correspondence": {
+      "conclusion": "The positive proposition is the existence of a single topological space and an uncountable index for which its countable power is countably compact and its indexed higher power fails countable compactness.",
+      "correspondence": "The Lean function types encode the product powers. The local topology instance fixes the factor topology in each product, and the paired compactness predicates retain the positive and negative directions of the question.",
+      "definitions": "The powers carry product topologies induced by the same chosen base topology. Countable compactness means that each countable open cover admits a finite subcover.",
+      "hypotheses": "The target ranges over an underlying type and a chosen topology in the ordinary classical setting. The index of the higher power is uncountable. Separation, group structure and supplementary set-theory assumptions are absent.",
+      "reviewer": "site-review-6X89P0XJkNGDGfwxZ8EM8dr5GFEqQSAiWVM15WzF4NY",
+      "scope": "The target represents Remark Four on general spaces using Lean Type for both carrier and index. The neighboring conditional example and the paper’s numbered questions have separate scopes.",
+      "source_statement": "The closing parenthetical of Remark Four on page eight of the first arXiv version asks whether a space with countably compact countable power and a higher power that fails countable compactness exists in ZFC."
+    },
+    "dependencies": "The target uses the Mathlib product topology and countably compact space predicate. The paper’s countable open cover characterization underlies the comparison, and neither the Tomita assumptions nor an ultrafilter condition enters the Lean proposition.",
+    "domains": "A carrier type, a topology on that carrier, and an index type are existentially quantified. The first power has natural-number coordinates, and the witness index for the second power is uncountable.",
+    "nonvacuity": "An empty or singleton carrier cannot furnish a higher-power failure. The proposition requires both compactness of the countable power and a genuine failure on the same space at an uncountable index.",
+    "preparer": "site-publication-4f4826a9da60b1f930e44dad98cc28e9eeb61855",
+    "reviewer": "site-review-6X89P0XJkNGDGfwxZ8EM8dr5GFEqQSAiWVM15WzF4NY",
+    "source_sha256": "60edc3c25ac86d2cf0ebbe7cde1ea282c0853e92d99b32160b8823cb2c278ffe",
+    "target_digest": "1b8b4025ebc9029d70531d7522d5cb7034b291402c82a2f4d6b0d015d5e7923e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David V. Feldman",
+      "Alexander Wilce"
+    ],
+    "locator": "Section Three, Remark Four, closing parenthetical on page eight",
+    "path": "README.md",
+    "prior_credit": "Feldman and Wilce state the ZFC question in the closing parenthetical of their fourth remark. They credit Tomita with topological group examples under additional set-theoretic hypotheses and cite Ginsburg and Saks for the implication from compactness with respect to a fixed free ultrafilter to countable compactness of every cardinal power.",
+    "revision": "4f4826a9da60b1f930e44dad98cc28e9eeb61855",
+    "sha256": "60edc3c25ac86d2cf0ebbe7cde1ea282c0853e92d99b32160b8823cb2c278ffe"
+  },
+  "source_digest": "60edc3c25ac86d2cf0ebbe7cde1ea282c0853e92d99b32160b8823cb2c278ffe",
+  "sources": {
+    "README.md": {
+      "sha256": "60edc3c25ac86d2cf0ebbe7cde1ea282c0853e92d99b32160b8823cb2c278ffe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (X : Type) (t : TopologicalSpace X) (I : Type),\n    letI : TopologicalSpace X := t\n    ¬ Countable I ∧\n      CountablyCompactSpace (ℕ → X) ∧\n      ¬ CountablyCompactSpace (I → X)\n",
+    "state": "preparing",
+    "target_digest": "1b8b4025ebc9029d70531d7522d5cb7034b291402c82a2f4d6b0d015d5e7923e"
+  },
+  "target_id": "proposition"
+}
