@@ -1,3 +1,19 @@
+# Countable compactness of countable and higher powers
+
+## Original statement
+
+In ZFC, does there exist a topological space $X$ and an uncountable index set $I$ such that $X^{\mathbb{N}}$ is countably compact and $X^I$ fails to be countably compact?
+
+## Source or original work
+
+David V. Feldman and Alexander Wilce, A Note on Compactness and Clique Size, first arXiv version, section three, fourth remark, closing parenthetical on page eight.
+
+## Definitions and assumptions
+
+For an index set $J$, the power $X^J$ is the product of copies of $X$ indexed by $J$, with the product topology. A space is countably compact if every countable open cover has a finite subcover.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
